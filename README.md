@@ -79,3 +79,13 @@ Python, pandas, NumPy, scikit-learn. The HTML report uses inline CSS and no exte
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Project scope and engineering notes
+
+> **Project focus:** Local-first tabular machine-learning benchmark with leakage-safe preprocessing, model comparison and portable reports.
+
+The browser lab uses compact baselines; the Python CLI provides the fuller scikit-learn workflow. Keep these capabilities distinct and report only measured evaluation metrics.
+
+### Verification status
+
+Build, automated tests, accessibility, responsive behaviour, deployment availability and Lighthouse metrics must be recorded from an actual run. No score or live availability is asserted until measured.
