@@ -78,6 +78,10 @@ ModelBench reads a CSV path on your machine. It has no network calls, tracking, 
 
 Python, pandas, NumPy, scikit-learn. The HTML report uses inline CSS and no external assets.
 
+## Continuous integration
+
+GitHub Actions tests supported Python versions, runs unit tests, checks undefined names with Ruff, verifies dependency consistency, builds wheel/source distributions, compiles the package, and smoke-tests the installed CLI.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
