@@ -21,3 +21,6 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 modelbench = ["data/*.csv"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]

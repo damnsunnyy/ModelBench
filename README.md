@@ -1,5 +1,7 @@
 # ModelBench
 
+[![Python quality](https://github.com/damnsunnyy/ModelBench/actions/workflows/python-quality.yml/badge.svg)](https://github.com/damnsunnyy/ModelBench/actions/workflows/python-quality.yml) [![Stars](https://img.shields.io/github/stars/damnsunnyy/ModelBench?style=flat-square)](https://github.com/damnsunnyy/ModelBench/stargazers) [![Issues](https://img.shields.io/github/issues/damnsunnyy/ModelBench?style=flat-square)](https://github.com/damnsunnyy/ModelBench/issues) [![Last commit](https://img.shields.io/github/last-commit/damnsunnyy/ModelBench?style=flat-square)](https://github.com/damnsunnyy/ModelBench/commits/main)
+
 **Live demo:** [https://damnsunnyy.github.io/ModelBench/](https://damnsunnyy.github.io/ModelBench/)
 
 **A local-first lab for comparing tabular ML models under the same reproducible split.** ModelBench profiles a CSV, imputes and encodes features inside each training pipeline, compares simple baselines, and writes a portable HTML or JSON report.
