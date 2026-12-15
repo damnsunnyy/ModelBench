@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
-from sklearn.dummy import DummyClassifier, DummyRegressor
+from sklearn.dummy import DummyClassifier
 
 from modelbench.data import DatasetError, dataset_profile, load_dataset, make_preprocessor
 from modelbench.metrics import evaluate, primary_metric
