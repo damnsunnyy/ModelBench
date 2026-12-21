@@ -12,6 +12,12 @@ from .models import candidate_estimators, make_pipeline
 
 
 def run_benchmark(path, target, task="classification", test_size=0.2, seed=42, cv=0):
+    if isinstance(test_size, bool) or not isinstance(test_size, (int, float)) or not np.isfinite(test_size) or not 0 < test_size < 1:
+        raise DatasetError("test_size must be a finite fraction greater than 0 and less than 1.")
+    if isinstance(cv, bool) or not isinstance(cv, int) or cv < 0 or cv == 1:
+        raise DatasetError("cv must be 0 (disabled) or an integer of at least 2.")
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise DatasetError("seed must be an integer.")
     features, labels = load_dataset(path, target)
     if task == "regression":
         missing_target_rows = labels.attrs.get("missing_removed", 0)
@@ -102,5 +108,10 @@ def run_benchmark(path, target, task="classification", test_size=0.2, seed=42, c
         "feature_importance": importance,
         "confusion_matrix": confusion,
         "profile": dataset_profile(features, labels),
+        "class_distribution": (
+            [{"label": str(value), "count": int(count), "fraction": float(count / len(labels))}
+             for value, count in zip(classes, counts)]
+            if task == "classification" else None
+        ),
         "results": results,
     }
