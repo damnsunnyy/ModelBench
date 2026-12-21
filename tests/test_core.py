@@ -128,3 +128,29 @@ def test_benchmark_rejects_unknown_task(tmp_path):
     path = write_csv(tmp_path / "sample.csv", sample_frame())
     with pytest.raises(DatasetError, match="Task must be"):
         engine.run_benchmark(path, "churned", task="clustering")
+
+
+def test_benchmark_rejects_invalid_holdout_fraction(tmp_path):
+    path = write_csv(tmp_path / "sample.csv", sample_frame())
+    for value in (0, 1, -0.1, 1.1, float("nan"), float("inf"), True):
+        with pytest.raises(DatasetError, match="test_size"):
+            engine.run_benchmark(path, "churned", test_size=value)
+
+
+def test_benchmark_rejects_invalid_cross_validation_fold_count(tmp_path):
+    path = write_csv(tmp_path / "sample.csv", sample_frame())
+    for value in (-1, 1, 2.5, True):
+        with pytest.raises(DatasetError, match="cv must be"):
+            engine.run_benchmark(path, "churned", cv=value)
+
+
+def test_benchmark_reports_class_distribution(tmp_path, monkeypatch):
+    path = write_csv(tmp_path / "classification.csv", sample_frame())
+    monkeypatch.setattr(engine, "candidate_estimators", lambda task, seed: [
+        ("majority baseline", DummyClassifier(strategy="most_frequent"))
+    ])
+    result = engine.run_benchmark(path, "churned", seed=7)
+    distribution = {item["label"]: item for item in result["class_distribution"]}
+    assert distribution["0"]["count"] == 15
+    assert distribution["1"]["count"] == 15
+    assert distribution["0"]["fraction"] == pytest.approx(0.5)
